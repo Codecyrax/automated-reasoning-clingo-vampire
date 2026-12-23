@@ -24,26 +24,26 @@ This repository explores two declarative reasoning paradigms across three proble
 ```text
 ├── wumpus-fol/              # Wumpus World in First-Order Logic (Vampire)
 │   ├── kb-wumpus.p          # Universal FOL axioms defining world physics
-│   ├── facts-wumpus.p       # Ground axioms for visited cells and percepts
+│   ├── facts-wumpus.p       # Instance-specific world configuration and observations
 │   └── queries-wumpus.p     # Conjectures testing pit, Wumpus, gold, and safe cells
 │
 ├── nephews-fol/           # Nephews Logic Puzzle in First-Order Logic (Vampire)
-│   ├── kb-nephews.p         # Typed FOL axioms modeling puzzle clues
-│   └── queries-nephews.p    # Conjecture testing puzzle deductions
+│   ├── kb-nephews.p         # FOL axioms modeling puzzle clues
+│   └── queries-nephews.p    # Conjectures including kb-nephews.p
 │
 ├── circuit-fol/           # Circuit Verification in First-Order Logic (Vampire)
-│   ├── kb-circuit.p         # TPTP circuit equations (product, sum)
-│   └── queries-circuit.p    # Conjecture verifying output equivalence
+│   ├── kb-circuit.p         # FOL axioms modeling the circuit components
+│   └── queries-circuit.p    # Conjectures including kb-circuit.p
 │
 ├── wumpus-asp/            # Wumpus World in Answer Set Programming (Clingo)
 │   ├── kb-wumpus.lp         # Grid rules, cell adjacency, and percept facts
-│   └── queries-wumpus.lp    # Queries evaluating cell safety and hazards
+│   └── facts-wumpus.lp    # Instance-specific world configuration and observations
 │
 ├── nephews-asp/           # Nephews Logic Puzzle in ASP (Clingo)
-│   └── kb-nephews.lp        # Cardinality choice rules and integrity constraints
+│   └── kb-nephews.lp        # ASP rules and constraints for the nephews puzzle
 │
 ├── circuit-asp/           # Circuit Verification in ASP (Clingo)
-│   └── kb-circuit.lp      # Arithmetic rules and output integrity constraints
+│   └── kb-circuit.lp      # ASP model of the arithmetic circuit
 └── logs/
     └── output.log           # Raw solver execution logs and proof outputs
 ```
@@ -58,24 +58,6 @@ Unlike statistical machine learning, formal reasoning engines provide **mathemat
 
 ---
 
-## Repository Contents
-
-All files reside in the root directory so relative `include(...)` directives execute out of the box:
-
-| File | Engine / Format | Role |
-| :--- | :--- | :--- |
-| `kb-circuit.lp` | Clingo (ASP) | Arithmetic circuit rules and output integrity constraints |
-| `kb-circuit.p` | Vampire (TPTP) | Typed First-Order Logic (`tff`) circuit equations (`$product`, `$sum`) |
-| `queries-circuit.p` | Vampire (TPTP) | Conjecture verifying circuit output equivalence (`f = a1 & g = a2`) |
-| `kb-wumpus.lp` | Clingo (ASP) | 4×4 grid rules, cell adjacency, sensor rules, and percept facts |
-| `queries-wumpus.lp` | Clingo (ASP) | Queries evaluating cell safety, pits, Wumpus, and gold locations |
-| `kb-wumpus.p` | Vampire (TPTP) | Universal FOL axioms (`! [X, Y]`) defining Wumpus World physics |
-| `percepts-wumpus.p` | Vampire (TPTP) | FOL axioms recording visited coordinates and sensor percepts |
-| `kb-nephews.lp` | Clingo (ASP) | Choice rules and constraints for the logic grid puzzle |
-| `kb-nephews.p` | Vampire (TPTP) | Typed FOL axioms modeling the nephews puzzle clues |
-| `output.log` | Plain Text | Raw solver execution logs, refutation proofs, and model outputs |
-
----
 
 ## Prerequisites
 
@@ -95,26 +77,28 @@ cd automated-reasoning-clingo-vampire
 
 ### Run Answer Set Programming (Clingo)
 ```bash
-clingo kb-circuit.lp
-clingo kb-nephews.lp
-clingo kb-wumpus.lp
-clingo queries-wumpus.lp
+clingo  wumpus-asp/facts-wumpus.lp
+clingo  nephews-asp/kb-nephews.lp
+clingo  circuit-asp/kb-circuit.lp
 ```
 
 ### Run First-Order Theorem Proving (Vampire)
 ```bash
-vampire queries-circuit.p
-vampire kb-nephews.p
+vampire wumpus-fol/queries-wumpus.p
+vampire nephews-fol/queries-nephews.p
+vampire circuit-fol/queries-circuit.p
+
 ```
 
 ---
 
 ## Solver Verification Summary
 
-| Problem | Solver | Command | Status | Outcome |
-| :--- | :--- | :--- | :--- | :--- |
-| **Circuit** | Vampire | `vampire queries-circuit.p` | `Theorem` | Refutation proof confirms outputs match specification (`a1 = 12, a2 = 12`) |
-| **Circuit** | Clingo | `clingo kb-circuit.lp` | `UNSATISFIABLE` | Detects mismatch between expected `f = 10` and computed `a1 = 12` |
-| **Nephews** | Clingo | `clingo kb-nephews.lp` | `SATISFIABLE` | Generates valid color and shirt-design answer sets |
-| **Nephews** | Vampire | `vampire kb-nephews.p` | `CounterSatisfiable` | Identifies countermodels where under-constrained axioms allow multiple assignments |
-| **Wumpus** | Clingo | `clingo kb-wumpus.lp` | `SATISFIABLE` | Evaluates visited coordinates and sensor percept facts |
+ | Problem | Solver | Status | Outcome |
+ | :--- | :--- | :--- | :--- |
+ | Wumpus World (FOL) | Vampire | `Queries` | Evaluates pit, Wumpus, and safe-cell conjectures against grid percepts |
+ | Nephews Puzzle (FOL) | Vampire | `CounterSatisfiable` | Identifies countermodels where under-constrained axioms allow multiple assignments |
+ | Circuit Verification (FOL) | Vampire | `Theorem` | Refutation proof confirms outputs match specification (`a1 = 12, a2 = 12`) |
+ | Wumpus World (ASP) | Clingo | `SATISFIABLE` | Evaluates visited coordinates and sensor percept facts |
+ | Nephews Puzzle (ASP) | Clingo | `SATISFIABLE` | Generates valid color and shirt-design answer sets |
+ | Circuit Verification (ASP) | Clingo | `UNSATISFIABLE` | Detects mismatch between expected `f = 10` and computed `a1 = 12` |
