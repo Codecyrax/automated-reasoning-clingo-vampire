@@ -1,0 +1,164 @@
+Part 2***********
+
+./vampire queries-nephews.p 
+% Running in auto input_syntax mode. Trying TPTP
+% SZS status CounterSatisfiable for queries-nephews
+% # SZS output start Saturation.
+cnf(u21,negated_conjecture,
+    ~wears_color(huey,green)).
+
+cnf(u12,axiom,
+    wears_design(louie,giraffe)).
+
+cnf(u10,axiom,
+    wears_design(huey,camel)).
+
+cnf(u13,axiom,
+    ~wears_design(louie,panda)).
+
+cnf(u11,axiom,
+    wears_color(dewey,yellow)).
+
+% # SZS output end Saturation.
+% ------------------------------
+% Version: Vampire 4.7 (commit 2d02e4655 on 2022-07-11 21:15:24 +0200)
+% Linked with Z3 4.8.13.0 f03d756e086f81f2596157241e0decfb1c982299 z3-4.8.4-5390-gf03d756e0
+% Termination reason: Satisfiable
+
+% Memory used [KB]: 4989
+% Time elapsed: 0.133 s
+% ------------------------------
+% ------------------------------
+
+Part 5***********
+
+clingo kb-nephews.lp 
+clingo version 5.7.1
+Reading from kb-nephews.lp
+kb-nephews.lp:36:53-66: info: atom does not occur in any rule head:
+  age(huey,A1)
+
+kb-nephews.lp:36:68-78: info: atom does not occur in any rule head:
+  age(B,A2)
+
+kb-nephews.lp:39:28-37: info: atom does not occur in any rule head:
+  age(B,A)
+
+Solving...
+Answer: 1
+color(green) color(yellow) color(white) boy(huey) boy(dewey) boy(louie) design(camel) design(giraffe) design(panda) age(4) age(5) age(6) wears_design(dewey,camel) wears_design(louie,giraffe) wears_design(huey,panda) wears_color(louie,green) wears_color(dewey,yellow) wears_color(huey,white)
+SATISFIABLE
+
+Models       : 1+
+Calls        : 1
+Time         : 0.065s (Solving: 0.00s 1st Model: 0.00s Unsat: 0.00s)
+CPU Time     : 0.003s
+(base) ros@rosone:~/Sem2/intellisystem/intellisys/assignment1$ 
+
+
+Part 3 ***********
+./vampire queries-circuit.p 
+% Running in auto input_syntax mode. Trying TPTP
+% Refutation found. Thanks to Tanya!
+% SZS status Theorem for queries-circuit
+% SZS output start Proof for queries-circuit
+1. a = 3 [input]
+2. b = 2 [input]
+3. 2 = c [input]
+4. 3 = d [input]
+5. 3 = e [input]
+6. f = 12 [input]
+7. 12 = g [input]
+8. m1 = $product(a,c) [input]
+9. m2 = $product(b,d) [input]
+10. m3 = $product(c,e) [input]
+11. a1 = $sum(m1,m2) [input]
+12. a2 = $sum(m2,m3) [input]
+13. g = a2 & f = a1 [input]
+14. ~(g = a2 & f = a1) [negated conjecture 13]
+33. g != a2 | f != a1 [ennf transformation 14]
+34. a = 3 [cnf transformation 1]
+35. b = 2 [cnf transformation 2]
+36. 2 = c [cnf transformation 3]
+37. 3 = d [cnf transformation 4]
+38. 3 = e [cnf transformation 5]
+39. f = 12 [cnf transformation 6]
+40. 12 = g [cnf transformation 7]
+41. m1 = $product(a,c) [cnf transformation 8]
+42. m2 = $product(b,d) [cnf transformation 9]
+43. m3 = $product(c,e) [cnf transformation 10]
+44. a1 = $sum(m1,m2) [cnf transformation 11]
+45. a2 = $sum(m2,m3) [cnf transformation 12]
+46. g != a2 | f != a1 [cnf transformation 33]
+47. m1 = $product(3,2) [definition unfolding 41,34,36]
+48. m2 = $product(2,3) [definition unfolding 42,35,37]
+49. m3 = $product(2,3) [definition unfolding 43,36,38]
+50. 12 != a2 | 12 != a1 [definition unfolding 46,40,39]
+52. m3 = 6 [evaluation 49]
+53. m2 = 6 [evaluation 48]
+54. m1 = 6 [evaluation 47]
+55. a1 = $sum(m1,6) [forward demodulation 44,53]
+56. a1 = $sum(6,6) [forward demodulation 55,54]
+57. 10 = a1 [evaluation 56]
+58. a2 = $sum(m2,6) [forward demodulation 45,52]
+59. a2 = $sum(6,6) [forward demodulation 58,53]
+60. 12 = a2 [evaluation 59]
+61. 10 != a1 [subsumption resolution 50,60]
+62. $false [subsumption resolution 61,57]
+% SZS output end Proof for queries-circuit
+% ------------------------------
+% Version: Vampire 4.7 (commit 2d02e4655 on 2022-07-11 21:15:24 +0200)
+% Linked with Z3 4.8.13.0 f03d756e086f81f2596157241e0decfb1c982299 z3-4.8.4-5390-gf03d756e0
+% Termination reason: Refutation
+
+% Memory used [KB]: 4989
+% Time elapsed: 0.069 s
+% ------------------------------
+% ------------------------------
+
+
+Part 6************
+ clingo kb-circuit.lp 
+clingo version 5.7.1
+Reading from kb-circuit.lp
+Solving...
+UNSATISFIABLE
+
+Models       : 0
+Calls        : 1
+Time         : 0.002s (Solving: 0.00s 1st Model: 0.00s Unsat: 0.00s)
+CPU Time     : 0.002s
+
+
+part 4*********
+clingo kb-wumpus.lp 
+clingo version 5.7.1
+Reading from kb-wumpus.lp
+kb-wumpus.lp:7:15-21: info: atom does not occur in any rule head:
+  dim(D)
+
+kb-wumpus.lp:7:23-39: info: atom does not occur in any rule head:
+  between(1,D,X)
+
+kb-wumpus.lp:7:41-57: info: atom does not occur in any rule head:
+  between(1,D,Y)
+
+kb-wumpus.lp:12:53-64: info: atom does not occur in any rule head:
+  pit(X1,Y1)
+
+kb-wumpus.lp:13:53-67: info: atom does not occur in any rule head:
+  wumpus(X1,Y1)
+
+kb-wumpus.lp:14:18-28: info: atom does not occur in any rule head:
+  gold(X,Y)
+
+Solving...
+Answer: 1
+visited(1,1) visited(1,2) visited(2,1) visited(2,2) visited(3,1) visited(3,2) visited(3,3) visited(4,1) visited(4,2) visited(4,3) visited(4,4) percept(visited,1,1) percept(visited,1,2) percept(visited,2,1) percept(visited,2,2) percept(visited,3,1) percept(visited,3,2) percept(visited,3,3) percept(visited,4,1) percept(visited,4,2) percept(visited,4,3) percept(visited,4,4) percept(breeze,1,2) percept(breeze,2,3) percept(stench,3,2) direction(north) direction(south) direction(east) direction(west)
+SATISFIABLE
+
+Models       : 1
+Calls        : 1
+Time         : 0.002s (Solving: 0.00s 1st Model: 0.00s Unsat: 0.00s)
+CPU Time     : 0.002s
+(base) ros@rosone:~/Sem2/intellisystem/intellisys/assignment1$ 
