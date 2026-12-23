@@ -8,8 +8,14 @@ Declarative logic modeling and automated theorem proving across three benchmark 
 This repository explores two declarative reasoning paradigms across three problem domains:
 
 1. **Wumpus World:** Deductive spatial reasoning on a 4×4 grid to infer the locations of pits, the Wumpus, and gold from sensor percepts (breezes, stenches, and glitter).
+<img width="125" height="121" alt="Screenshot 2026-12-22 at 20 07 56" src="https://github.com/user-attachments/assets/3d00788c-91a8-4468-9f15-1c0426a813d8" />
+<img width="115" height="115" alt="Screenshot 2026-12-22 at 20 08 03" src="https://github.com/user-attachments/assets/216663b2-9ad7-4fae-a217-1a29d9e6d9eb" />
+
 2. **Arithmetic Logic Circuit Verification:** Formal verification of a digital circuit consisting of three multipliers (`m1`, `m2`, `m3`) and two adders (`a1`, `a2`) against expected output values.
+<img width="255" height="125" alt="Screenshot 2026-12-22 at 20 08 10" src="https://github.com/user-attachments/assets/ee51418d-4ebf-40fc-ba2b-98d15ccf730e" />
+
 3. **The Nephews Logic Grid Puzzle:** Constraint satisfaction matching Huey, Dewey, and Louie to their ages, shirt colors, and shirt designs.
+<img width="275" height="100" alt="Screenshot 2026-12-22 at 20 08 18" src="https://github.com/user-attachments/assets/79423da3-c78b-4f36-a4f4-ff8ac3ee14ac" />
 
 ---
 
