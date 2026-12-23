@@ -22,22 +22,6 @@ This repository explores two declarative reasoning paradigms across three proble
 ## Repository Structure
 
 ```text
-├── circuit/
-│   ├── kb-circuit.lp        # ASP circuit specification and integrity constraints
-│   ├── kb-circuit.p         # TPTP typed first-order logic circuit specification
-│   └── queries-circuit.p    # TPTP conjecture verifying circuit outputs
-├── nephews/
-│   ├── kb-nephews.lp        # ASP choice rules and puzzle constraints
-│   └── kb-nephews.p         # TPTP axioms for the nephews puzzle
-├── wumpus/
-│   ├── kb-wumpus.lp         # ASP grid rules, adjacency, and percept facts
-│   ├── queries-wumpus.lp    # ASP queries for safe/hazardous cells
-│   ├── kb-wumpus.p          # TPTP axioms for Wumpus World physics
-│   └── percepts-wumpus.p    # TPTP axioms for visited cells and percepts
-└── logs/
-    └── execution-output.txt # Raw solver execution logs
-```
-```text
 ├── wumpus-fol/              # Wumpus World in First-Order Logic (Vampire)
 │   ├── kb-wumpus.p          # Universal FOL axioms defining world physics
 │   ├── facts-wumpus.p       # Ground axioms for visited cells and percepts
